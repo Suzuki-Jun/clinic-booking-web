@@ -1,75 +1,39 @@
-# React + TypeScript + Vite
+# clinic-booking-web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+クリニック全体を対象とした**順番待ち制（整理券方式）**予約システムのフロントエンドリポジトリ。  
+React + TypeScript + Vite を用いて実装しています。
 
-Currently, two official plugins are available:
+> 本リポジトリはバックエンド API（`clinic-booking-api`）と連携して動作する、フロントエンド開発の学習・検証を目的としたプロジェクトです。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 技術スタック
 
-## React Compiler
+- **フレームワーク / ライブラリ**: React 19
+- **言語**: TypeScript
+- **ビルドツール / 開発サーバー**: Vite
+- **Linter**: ESLint
+- **パッケージマネージャ**: pnpm
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## セットアップ & 起動手順
 
-## Expanding the ESLint configuration
+### 1. 依存パッケージのインストール
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. 開発サーバーの起動
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+pnpm dev
 ```
+
+起動後、コンソールに表示されるローカル URL（デフォルト: `http://localhost:5173`）をブラウザで開いて確認します。
+
+## 主なコマンド
+
+| コマンド | 説明 |
+| :--- | :--- |
+| `pnpm dev` | 開発サーバーを起動（HMR 対応） |
+| `pnpm build` | TypeScript の型チェックと本番用ビルド（`dist/` に出力） |
+| `pnpm lint` | ESLint によるコードチェックを実行 |
+| `pnpm preview` | ビルド済みファイル（`dist/`）をローカルで確認 |
